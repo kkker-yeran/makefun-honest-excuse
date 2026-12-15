@@ -12,10 +12,10 @@ import stat
 import sys
 
 ENTRY = (
-    "Sorry it's late — I opened the file every morning to prove I was "
-    "working on it, panicked at how much was left, answered emails "
-    "instead, and only actually started at 9pm last night when guilt "
-    "finally outranked fear."
+    "Sorry it's late — I opened the file every morning like that "
+    "counted as working on it, panicked, answered emails to feel "
+    "productive, and only started at 9pm last night when guilt "
+    "finally out-muscled dread."
 )
 
 MIN_CHARS = 1
@@ -44,6 +44,8 @@ def readability_ok(text):
     and it should end with punctuation so it feels like a complete
     sentence rather than a fragment.
     """
+    if not text:
+        return False
     words = word_count(text)
     if words < 5 or words > 60:
         return False
